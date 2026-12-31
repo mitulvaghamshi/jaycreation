@@ -1,0 +1,617 @@
+/* Scoped CSS for Embroidery Invoice Template - Jay Creation */
+@page embroidery-page {
+  size: A4 portrait;
+  margin: 0.25in;
+}
+
+.embroidery-invoice-root {
+  --yellow-bg: #fffde6;
+  --yellow-ink: #b21f24;
+  --yellow-text: #1a202c;
+  --yellow-border: #d4a7a9;
+  --white-bg: #ffffff;
+  --white-ink: #1a202c;
+  --white-text: #2d3748;
+  --white-border: #cbd5e0;
+}
+
+/* Invoice Sheet Styles */
+.embroidery-invoice-root .invoice-container {
+  page: embroidery-page;
+  box-sizing: border-box;
+  width: 210mm !important;
+  height: 297mm !important;
+  margin: 32px auto;
+  padding: 10mm;
+  position: relative;
+  box-shadow: 0 10px 25px -5px #0000001a, 0 8px 10px -6px #0000001a;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-size: 13px;
+  line-height: 1.4;
+  break-inside: avoid !important;
+}
+
+/* Classic Red/Yellow Theme */
+.embroidery-invoice-root .invoice-container.classic-red {
+  background-color: var(--yellow-bg);
+  color: var(--yellow-text);
+  border: 2px solid var(--yellow-ink);
+}
+
+.embroidery-invoice-root .invoice-container.classic-red .invoice-header {
+  border-bottom: 2px double var(--yellow-ink);
+}
+
+.embroidery-invoice-root .invoice-container.classic-red .header-gst,
+.embroidery-invoice-root .invoice-container.classic-red .header-tax-title,
+.embroidery-invoice-root .invoice-container.classic-red .header-brand-info h1,
+.embroidery-invoice-root .invoice-container.classic-red .header-brand-info p,
+.embroidery-invoice-root .invoice-container.classic-red .header-deity,
+.embroidery-invoice-root .invoice-container.classic-red .billing-label,
+.embroidery-invoice-root .invoice-container.classic-red .details-label,
+.embroidery-invoice-root .invoice-container.classic-red .calc-label,
+.embroidery-invoice-root .invoice-container.classic-red .terms-heading,
+.embroidery-invoice-root .invoice-container.classic-red .checked-by-row,
+.embroidery-invoice-root .invoice-container.classic-red .ee-label,
+.embroidery-invoice-root .invoice-container.classic-red .sig-for,
+.embroidery-invoice-root .invoice-container.classic-red .sig-title {
+  color: var(--yellow-ink);
+}
+
+.embroidery-invoice-root .invoice-container.classic-red .invoice-billing-block {
+  border-bottom: 2px solid var(--yellow-ink);
+}
+
+.embroidery-invoice-root .invoice-container.classic-red .invoice-table th {
+  background-color: var(--yellow-ink);
+  color: var(--yellow-bg);
+  border: 1px solid var(--yellow-ink);
+}
+
+.embroidery-invoice-root .invoice-container.classic-red .invoice-table td {
+  border: 1px solid var(--yellow-border);
+}
+
+.embroidery-invoice-root .invoice-container.classic-red .invoice-summary-grid {
+  border-top: 2px solid var(--yellow-ink);
+}
+
+.embroidery-invoice-root .invoice-container.classic-red .summary-left {
+  border-right: 1px solid var(--yellow-border);
+}
+
+.embroidery-invoice-root .invoice-container.classic-red .grand-total-row {
+  background-color: var(--yellow-ink);
+  color: var(--yellow-bg);
+}
+
+.embroidery-invoice-root .invoice-container.classic-red .grand-total-row .calc-label {
+  color: var(--yellow-bg);
+}
+
+/* Clean White Theme */
+.embroidery-invoice-root .invoice-container.clean-white {
+  background-color: var(--white-bg);
+  color: var(--white-text);
+  border: 2px solid var(--white-ink);
+}
+
+.embroidery-invoice-root .invoice-container.clean-white .invoice-header {
+  border-bottom: 2px double var(--white-ink);
+}
+
+.embroidery-invoice-root .invoice-container.clean-white .header-gst,
+.embroidery-invoice-root .invoice-container.clean-white .header-tax-title,
+.embroidery-invoice-root .invoice-container.clean-white .header-brand-info h1,
+.embroidery-invoice-root .invoice-container.clean-white .header-brand-info p,
+.embroidery-invoice-root .invoice-container.clean-white .header-deity,
+.embroidery-invoice-root .invoice-container.clean-white .billing-label,
+.embroidery-invoice-root .invoice-container.clean-white .details-label,
+.embroidery-invoice-root .invoice-container.clean-white .calc-label,
+.embroidery-invoice-root .invoice-container.clean-white .terms-heading,
+.embroidery-invoice-root .invoice-container.clean-white .checked-by-row,
+.embroidery-invoice-root .invoice-container.clean-white .ee-label,
+.embroidery-invoice-root .invoice-container.clean-white .sig-for,
+.embroidery-invoice-root .invoice-container.clean-white .sig-title {
+  color: var(--white-ink);
+}
+
+.embroidery-invoice-root .invoice-container.clean-white .invoice-billing-block {
+  border-bottom: 2px solid var(--white-ink);
+}
+
+.embroidery-invoice-root .invoice-container.clean-white .invoice-table th {
+  background-color: var(--white-ink);
+  color: var(--white-bg);
+  border: 1px solid var(--white-ink);
+}
+
+.embroidery-invoice-root .invoice-container.clean-white .invoice-table td {
+  border: 1px solid var(--white-border);
+}
+
+.embroidery-invoice-root .invoice-container.clean-white .invoice-summary-grid {
+  border-top: 2px solid var(--white-ink);
+}
+
+.embroidery-invoice-root .invoice-container.clean-white .summary-left {
+  border-right: 1px solid var(--white-border);
+}
+
+.embroidery-invoice-root .invoice-container.clean-white .grand-total-row {
+  background-color: var(--white-ink);
+  color: var(--white-bg);
+}
+
+.embroidery-invoice-root .invoice-container.clean-white .grand-total-row .calc-label {
+  color: var(--white-bg);
+}
+
+/* Inline Editable Field Styles */
+.embroidery-invoice-root [contenteditable='true'] {
+  outline: none;
+  cursor: text;
+  transition: background-color 0.15s ease;
+}
+
+body:not(.printing) .embroidery-invoice-root [contenteditable='true']:hover {
+  background-color: rgba(255, 235, 200, 0.4);
+  box-shadow: 0 0 0 2px #ecc94b66;
+  border-radius: 3px;
+}
+
+body:not(.printing) .embroidery-invoice-root [contenteditable='true']:focus {
+  background-color: #ffdc9699;
+  box-shadow: 0 0 0 2px #d69e2e;
+  border-radius: 3px;
+}
+
+.embroidery-invoice-root [contenteditable='true']:empty::before {
+  content: attr(data-placeholder);
+  color: #a0aec0;
+  font-style: italic;
+  font-weight: normal;
+}
+
+/* Invoice Header */
+.embroidery-invoice-root .invoice-header {
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.embroidery-invoice-root .header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.embroidery-invoice-root .header-gst {
+  font-size: 11px;
+}
+
+.embroidery-invoice-root .header-jurisdiction {
+  font-size: 9px;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.embroidery-invoice-root .header-invocations {
+  font-size: 11px;
+  font-family: serif;
+  font-weight: bold;
+}
+
+.embroidery-invoice-root .header-tax-title {
+  text-align: right;
+}
+
+.embroidery-invoice-root .tax-invoice-label {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.embroidery-invoice-root .header-phone {
+  font-size: 11px;
+}
+
+.embroidery-invoice-root .header-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.embroidery-invoice-root .header-deity {
+  display: none;
+  width: 70px;
+  height: 70px;
+  align-items: center;
+  justify-content: center;
+}
+
+.embroidery-invoice-root .deity-svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.85;
+}
+
+.embroidery-invoice-root .header-brand-info {
+  flex-grow: 1;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.embroidery-invoice-root .invoice-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 2.1rem;
+  letter-spacing: 3px;
+  line-height: 1.1;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+}
+
+.embroidery-invoice-root .invoice-subtitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.embroidery-invoice-root .invoice-address {
+  font-size: 10px;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.3;
+}
+
+/* Billing and Client Details */
+.embroidery-invoice-root .invoice-billing-block {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.embroidery-invoice-root .billing-left {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.embroidery-invoice-root .billing-right {
+  width: 200px;
+}
+
+.embroidery-invoice-root .billing-row {
+  display: flex;
+  margin-bottom: 6px;
+  align-items: baseline;
+}
+
+.embroidery-invoice-root .billing-label {
+  font-weight: bold;
+  margin-right: 8px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.embroidery-invoice-root .billing-value {
+  flex-grow: 1;
+  min-height: 18px;
+  border-bottom: 1px dashed #0000001a;
+  font-size: 13px;
+  padding-bottom: 1px;
+}
+
+.embroidery-invoice-root .text-right {
+  text-align: right;
+  width: 70px;
+}
+
+/* Table Styles */
+.embroidery-invoice-root .invoice-table-wrapper {
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.embroidery-invoice-root .invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 12px;
+}
+
+.embroidery-invoice-root .invoice-table th,
+.embroidery-invoice-root .invoice-table td {
+  padding: 6px 8px;
+  vertical-align: middle;
+  height: 32px;
+}
+
+.embroidery-invoice-root .invoice-table th {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.embroidery-invoice-root .col-cha {
+  width: 10%;
+}
+
+.embroidery-invoice-root .col-date {
+  width: 15%;
+}
+
+.embroidery-invoice-root .col-particulars {
+  width: 45%;
+  text-align: left;
+}
+
+.embroidery-invoice-root .col-pieces {
+  width: 10%;
+}
+
+.embroidery-invoice-root .col-rate {
+  width: 10%;
+}
+
+.embroidery-invoice-root .col-amount {
+  width: 10%;
+}
+
+.embroidery-invoice-root .table-input {
+  width: 100%;
+  min-height: 18px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 2px;
+}
+
+.embroidery-invoice-root .table-input.text-left {
+  text-align: left;
+  padding-left: 6px;
+}
+
+.embroidery-invoice-root .amount-cell {
+  font-weight: 600;
+  text-align: right;
+  position: relative;
+}
+
+.embroidery-invoice-root .currency-symbol {
+  margin-right: 2px;
+}
+
+.embroidery-invoice-root .btn-delete-row {
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  background-color: #e53e3e;
+  color: white;
+  border-radius: 50%;
+  border: none;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.embroidery-invoice-root .item-row:hover .btn-delete-row {
+  opacity: 1;
+}
+
+.embroidery-invoice-root .table-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+
+/* Summary and Calculations Block */
+.embroidery-invoice-root .invoice-summary-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-top: 12px;
+}
+
+.embroidery-invoice-root .summary-left {
+  flex: 1;
+  padding-right: 24px;
+}
+
+.embroidery-invoice-root .summary-right {
+  width: 320px;
+}
+
+.embroidery-invoice-root .details-row {
+  display: flex;
+  margin-bottom: 8px;
+  align-items: baseline;
+}
+
+.embroidery-invoice-root .details-label {
+  width: 90px;
+  font-size: 11px;
+}
+
+.embroidery-invoice-root .details-val {
+  flex-grow: 1;
+  min-height: 18px;
+  border-bottom: 1px dashed #0000001a;
+}
+
+.embroidery-invoice-root .details-bank-section {
+  margin-top: 12px;
+  border-top: 1px dashed #0000001a;
+  padding-top: 12px;
+}
+
+.embroidery-invoice-root .calculations-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.embroidery-invoice-root .calculations-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid #0000000d;
+}
+
+.embroidery-invoice-root .calc-label {
+  text-align: left;
+  font-weight: 600;
+}
+
+.embroidery-invoice-root .calc-val {
+  text-align: right;
+  font-weight: bold;
+  width: 110px;
+}
+
+.embroidery-invoice-root .tax-percent {
+  display: inline-block;
+  min-width: 24px;
+  text-align: center;
+  border-bottom: 1px dashed #00000033;
+}
+
+.embroidery-invoice-root .grand-total-row {
+  font-size: 13px;
+  border-top: 2px solid currentColor;
+}
+
+/* Invoice Bottom */
+.embroidery-invoice-root .invoice-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  border-top: 1px solid #0000001a;
+  padding-top: 16px;
+}
+
+.embroidery-invoice-root .terms-column {
+  flex: 1;
+  padding-right: 32px;
+}
+
+.embroidery-invoice-root .terms-heading {
+  font-weight: bold;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.embroidery-invoice-root .terms-list {
+  padding-left: 16px;
+  font-size: 10px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.embroidery-invoice-root .terms-list li {
+  margin-bottom: 4px;
+}
+
+.embroidery-invoice-root .checked-by-row {
+  font-weight: bold;
+  font-size: 11px;
+  margin-top: 16px;
+}
+
+.embroidery-invoice-root .checked-by-line {
+  font-weight: normal;
+}
+
+.embroidery-invoice-root .signature-column {
+  width: 250px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.embroidery-invoice-root .ee-label {
+  font-weight: bold;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.embroidery-invoice-root .signature-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.embroidery-invoice-root .sig-for {
+  font-weight: bold;
+  font-size: 11px;
+  margin-bottom: 40px;
+}
+
+.embroidery-invoice-root .sig-space {
+  height: 40px;
+}
+
+.embroidery-invoice-root .sig-title {
+  font-weight: bold;
+  font-size: 11px;
+  border-top: 1px solid currentColor;
+  padding-top: 4px;
+  width: 180px;
+  text-align: center;
+}
+
+/* Print Styles */
+@media print {
+  .embroidery-invoice-root .invoice-container {
+    width: 210mm !important;
+    height: 296.5mm !important;
+    margin: 0 !important;
+    padding: 10mm !important;
+    box-shadow: none !important;
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .embroidery-invoice-root .invoice-container.classic-red {
+    background-color: var(--yellow-bg) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    border: 2px solid var(--yellow-ink) !important;
+  }
+
+  .embroidery-invoice-root .invoice-container.classic-red .invoice-table th,
+  .embroidery-invoice-root .invoice-container.classic-red .grand-total-row {
+    background-color: var(--yellow-ink) !important;
+    color: var(--yellow-bg) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .embroidery-invoice-root .invoice-container.clean-white {
+    background-color: white !important;
+    border: 2px solid black !important;
+  }
+
+  .embroidery-invoice-root .invoice-container.clean-white .invoice-table th,
+  .embroidery-invoice-root .invoice-container.clean-white .grand-total-row {
+    background-color: black !important;
+    color: white !important;
+  }
+}
